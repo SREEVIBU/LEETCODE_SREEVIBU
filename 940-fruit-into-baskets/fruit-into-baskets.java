@@ -1,20 +1,27 @@
 class Solution {
     public int totalFruit(int[] fru) {
         int n=fru.length;
-        int ans=0,l=0;
+        int l=0,r=0,len=0,maxlen=0;
 
         HashMap<Integer,Integer> mp=new HashMap<>();
 
-        for(int r=0;r<n;r++){
+        while(r<n){
+
             mp.put(fru[r],mp.getOrDefault(fru[r],0)+1);
-            while(mp.size()>2){
-                mp.put(fru[l],mp.get(fru[l])-1);
-                if(mp.get(fru[l])==0){
-                    mp.remove(fru[l]);
-                    }
-                    l++;}
-            ans=Math.max(ans,r-l+1);}
+
+            if(mp.size()>2){
+                mp.put(fru[l],mp.getOrDefault(fru[l],0)-1);
+                if(mp.get(fru[l])==0) mp.remove(fru[l]);
+                l++;
+            }
+
+            if(mp.size()<=2){
+                len=r-l+1;
+                maxlen=Math.max(len,maxlen);}
+
+            r++;
+        }
+            return maxlen;
         
-      return ans;
     }
 }

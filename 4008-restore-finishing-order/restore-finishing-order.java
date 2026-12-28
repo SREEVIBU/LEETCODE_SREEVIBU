@@ -7,10 +7,14 @@ class Solution {
 
         int[] res=new int[m];
 
-        for(int i=0;i<n;i++){
-            for(int j=0;j<m;j++){
-                if(friends[j]==order[i]){
-                    res[k++]=order[i];}
+        HashMap<Integer,Integer> mp=new HashMap<>();
+
+        for(int num:friends){
+            mp.put(num,mp.getOrDefault(num,0)+1);}
+        
+        for(int fri:order){
+            if(mp.containsKey(fri)){
+                res[k++]=fri;
             }
         }
 
